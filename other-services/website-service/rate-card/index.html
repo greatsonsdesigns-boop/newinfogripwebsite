@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>InfoGrip Solution · Website Development Rate Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- CSS Reset & Base ---------- */
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --navy: #0a1929;
+      --navy-light: #1e2f44;
+      --blue: #1b6bf2;
+      --blue-soft: #e9f0fe;
+      --blue-hover: #0f5ad6;
+      --white: #ffffff;
+      --grey-50: #f8fafc;
+      --grey-100: #f1f4f9;
+      --grey-200: #e2e8f0;
+      --grey-300: #cbd5e1;
+      --grey-600: #64748b;
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.02);
+      --shadow-card-hover: 0 20px 40px -8px rgba(0, 0, 0, 0.08), 0 8px 20px -6px rgba(0, 0, 0, 0.04);
+      --radius-lg: 1.25rem;
+      --radius-md: 0.9rem;
+      --transition: 0.25s ease;
+      --font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --carousel-gap: 1.25rem;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--white);
+      color: var(--navy);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a,
+    button {
+      font-family: inherit;
+    }
+
+    /* ---------- Utility & Layout ---------- */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 0 2rem;
+      }
+    }
+
+    .section {
+      padding: 3.5rem 0;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding: 5rem 0;
+      }
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      background: linear-gradient(135deg, var(--navy) 0%, #2a4a7a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @media (min-width: 768px) {
+      .section-title {
+        font-size: 2.5rem;
+      }
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--grey-600);
+      font-weight: 400;
+      line-height: 1.6;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+      line-height: 1.3;
+      white-space: nowrap;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 6px 18px -4px rgba(27, 107, 242, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 10px 24px -6px rgba(27, 107, 242, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--grey-300);
+      color: var(--navy);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-plan {
+      width: 100%;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: 2rem;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px -4px rgba(27, 107, 242, 0.25);
+      transition: all var(--transition);
+      text-align: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-plan:hover {
+      background: var(--blue-hover);
+      box-shadow: 0 8px 18px -6px rgba(27, 107, 242, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* ---------- Pricing Cards ---------- */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 600px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pricing-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .pricing-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .pricing-card:hover {
+        box-shadow: var(--shadow-card-hover);
+        border-color: var(--blue-soft);
+        transform: translateY(-6px);
+      }
+    }
+
+    .pricing-card.popular {
+      border: 2px solid var(--blue);
+      box-shadow: 0 12px 30px -10px rgba(27, 107, 242, 0.12);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: var(--white);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 1rem;
+      border-radius: 2rem;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px -2px rgba(27, 107, 242, 0.3);
+      animation: subtlePulse 3s infinite ease-in-out;
+    }
+
+    @keyframes subtlePulse {
+      0% { box-shadow: 0 4px 10px -2px rgba(27, 107, 242, 0.3); }
+      50% { box-shadow: 0 6px 16px -2px rgba(27, 107, 242, 0.5); }
+      100% { box-shadow: 0 4px 10px -2px rgba(27, 107, 242, 0.3); }
+    }
+
+    .plan-name {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .plan-price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 0.35rem;
+    }
+
+    .plan-price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--grey-600);
+      letter-spacing: normal;
+    }
+
+    .plan-price-note {
+      font-size: 0.8rem;
+      color: var(--grey-600);
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+    }
+
+    .plan-features {
+      list-style: none;
+      margin-bottom: 1.75rem;
+      flex: 1;
+    }
+
+    .plan-features li {
+      font-size: 0.88rem;
+      color: var(--navy-light);
+      padding: 0.45rem 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      line-height: 1.5;
+      border-bottom: 1px solid var(--grey-100);
+    }
+
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+
+    .plan-features li::before {
+      content: "✓";
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+      margin-top: 0.1rem;
+    }
+
+    /* ---------- Carousel ---------- */
+    .carousel-section {
+      background: var(--grey-50);
+      overflow: hidden;
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 0.5rem;
+    }
+
+    .carousel-viewport {
+      overflow: hidden;
+      border-radius: var(--radius-md);
+    }
+
+    .carousel-track {
+      display: flex;
+      gap: var(--carousel-gap);
+      transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1);
+      will-change: transform;
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .carousel-slide {
+      flex: 0 0 30%;
+      max-width: 30%;
+      scroll-snap-align: center;
+      user-select: none;
+      -webkit-user-drag: none;
+      pointer-events: none;
+      transition: transform 0.55s ease, opacity 0.55s ease, box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.18);
+    }
+
+    @media (max-width: 899px) {
+      .carousel-slide {
+        flex: 0 0 44%;
+        max-width: 44%;
+      }
+    }
+
+    @media (max-width: 599px) {
+      .carousel-slide {
+        flex: 0 0 82%;
+        max-width: 82%;
+      }
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      display: block;
+      border-radius: var(--radius-md);
+      pointer-events: none;
+      transition: transform 0.5s ease;
+    }
+
+    .carousel-slide:hover img {
+      transform: scale(1.02);
+    }
+
+    .carousel-slide.active-slide {
+      transform: scale(1.01);
+      box-shadow: 0 20px 36px -14px rgba(0, 0, 0, 0.22);
+      z-index: 2;
+    }
+
+    /* ---------- Important Info ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 600px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .info-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .info-item {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      transition: box-shadow var(--transition), border-color var(--transition), transform 0.25s ease;
+    }
+
+    .info-item:hover {
+      border-color: var(--blue-soft);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      transform: translateY(-2px);
+    }
+
+    .info-item h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.01em;
+    }
+
+    .info-item p {
+      font-size: 0.85rem;
+      color: var(--grey-600);
+      line-height: 1.6;
+    }
+
+    /* ---------- Expert & Final CTA ---------- */
+    .cta-section {
+      text-align: center;
+      padding: 3rem 0;
+    }
+
+    .cta-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 1.5rem;
+      max-width: 780px;
+      margin: 0 auto;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    @media (min-width: 768px) {
+      .cta-card {
+        padding: 3rem 3rem;
+      }
+    }
+
+    .cta-card h3 {
+      font-size: 1.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    @media (min-width: 768px) {
+      .cta-card h3 {
+        font-size: 2rem;
+      }
+    }
+
+    .cta-card p {
+      font-size: 1rem;
+      color: var(--grey-600);
+      max-width: 540px;
+      margin: 0 auto 1.75rem;
+      line-height: 1.6;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .cta-buttons .btn {
+      min-width: 180px;
+    }
+
+    /* ---------- Footer ---------- */
+    .footer {
+      background: var(--navy);
+      color: var(--grey-300);
+      padding: 2.5rem 0;
+      margin-top: 2rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+      }
+    }
+
+    .footer-logo {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+
+    .footer-logo span {
+      color: var(--blue);
+    }
+
+    .footer-info {
+      font-size: 0.85rem;
+      color: var(--grey-300);
+      line-height: 1.6;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--grey-600);
+      margin-top: 0.25rem;
+    }
+
+    /* ---------- Reveal animation ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---------- Reduced Motion ---------- */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .pricing-card:hover {
+        transform: none !important;
+      }
+
+      .carousel-track {
+        transition: none !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+
+      .popular-badge {
+        animation: none;
+      }
+
+      .cta-card:hover {
+        transform: none;
+      }
+
+      .carousel-slide:hover img {
+        transform: none;
+      }
+
+      .info-item:hover {
+        transform: none;
+      }
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- PRICING SECTION                               -->
+  <!-- ============================================= -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-header reveal">
+        <h1 class="section-title">Professional Websites. Clear Pricing. No Surprises.</h1>
+        <p class="section-subtitle">Choose the website development package that suits your business requirements and budget.</p>
+      </div>
+
+      <div class="pricing-grid" id="pricingGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- WEBSITE SAMPLE CAROUSEL                       -->
+  <!-- ============================================= -->
+  <section class="section carousel-section" id="samples">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Explore Our Website Design Samples</h2>
+        <p class="section-subtitle">Explore professional website designs created for different business requirements.</p>
+      </div>
+
+      <div class="carousel-wrapper reveal">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack">
+            <!-- Images injected via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- IMPORTANT PRICING INFORMATION                 -->
+  <!-- ============================================= -->
+  <section class="section" id="important-info">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2 class="section-title">Important Information Before You Order</h2>
+      </div>
+      <div class="info-grid reveal" id="infoGrid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- EXPERT CONSULTATION CTA                       -->
+  <!-- ============================================= -->
+  <section class="section cta-section" id="expert">
+    <div class="container">
+      <div class="cta-card reveal">
+        <h3>Not Sure Which Website Plan Is Right for Your Business?</h3>
+        <p>Our website development expert, Sumit, will help you understand your requirements and recommend the most suitable package for your business and budget.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary" id="expertWhatsAppBtn">WhatsApp Our Expert</button>
+          <button class="btn btn-outline" id="expertCallBtn">Call Our Expert</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FINAL CTA                                     -->
+  <!-- ============================================= -->
+  <section class="section cta-section" id="final-cta" style="padding-top: 0;">
+    <div class="container">
+      <div class="cta-card reveal" style="background: var(--grey-50);">
+        <h3>Ready to Build Your Professional Business Website?</h3>
+        <p>Choose your website package or speak with our expert to discuss your requirements.</p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary" id="finalWhatsAppBtn">Discuss Your Website Project</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================= -->
+  <!-- FOOTER                                        -->
+  <!-- ============================================= -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-logo">InfoGrip <span>Solution</span></div>
+        <div class="footer-copy">© 2026 InfoGrip Solution. All rights reserved.</div>
+      </div>
+      <div class="footer-info">
+        <span id="footerEmail">hello@infogripsolution.com</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================= -->
+  <!-- JAVASCRIPT                                    -->
+  <!-- ============================================= -->
+  <script>
+    (function() {
+      'use strict';
+
+      // ---------- CONFIGURATION ----------
+      const CONFIG = {
+        companyName: 'InfoGrip Solution',
+        whatsAppNumber: '919928140288', // +91 9928140288
+        expertName: 'Sumit',
+        expertPhone: '919928140288',
+        sampleImages: [
+          '../assets/sample01.jpg',
+          '../assets/sample02.jpg',
+          '../assets/sample03.jpg',
+          '../assets/sample04.jpg',
+          '../assets/sample05.jpg',
+          '../assets/sample06.jpg'
+        ]
+      };
+
+      // ---------- PACKAGE DATA ----------
+      const packages = [
+        {
+          name: 'Basic Business Website',
+          price: '₹8,999',
+          priceNote: 'one-time development fee',
+          features: [
+            '3–5 website pages',
+            'Responsive design',
+            'Business information',
+            'Contact form',
+            'WhatsApp integration',
+            'Basic SEO setup'
+          ],
+          buttonText: 'Get This Plan',
+          popular: false
+        },
+        {
+          name: 'Professional Business Website',
+          price: '₹14,999',
+          priceNote: 'one-time development fee',
+          features: [
+            '5–7 website pages',
+            'Custom design',
+            'Service or product sections',
+            'Advanced inquiry form',
+            'Google Maps integration',
+            'Basic SEO setup',
+            'Enhanced visual presentation'
+          ],
+          buttonText: 'Get This Plan',
+          popular: true
+        },
+        {
+          name: 'Premium Business Website',
+          price: '₹20,000',
+          priceNote: 'one-time development fee',
+          features: [
+            '7–12 website pages',
+            'Premium design',
+            'Advanced page layouts',
+            'Additional business functionality',
+            'Enhanced inquiry system',
+            'Advanced website structure',
+            'Premium visual presentation'
+          ],
+          buttonText: 'Get This Plan',
+          popular: false
+        },
+        {
+          name: 'Premium Custom Website',
+          price: 'Starting at ₹29,999',
+          priceNote: 'final quotation based on scope',
+          features: [
+            'Custom website design',
+            'Up to 15 standard pages',
+            'Advanced forms and integrations',
+            'Custom sections and functionality',
+            'Advanced SEO and analytics setup',
+            'Priority development support'
+          ],
+          buttonText: 'Discuss Your Project',
+          popular: false
+        }
+      ];
+
+      // ---------- IMPORTANT INFO DATA ----------
+      const importantInfo = [
+        {
+          title: 'Domain and Hosting',
+          text: 'Domain registration and website hosting are charged separately unless specifically included in your final quotation.'
+        },
+        {
+          title: 'Third-Party Services',
+          text: 'Premium plugins, paid themes, third-party subscriptions, and external services may involve additional charges.'
+        },
+        {
+          title: 'Additional Pages and Functionality',
+          text: 'Additional pages, advanced integrations, e-commerce functionality, booking systems, and custom features will be quoted separately.'
+        },
+        {
+          title: 'Final Project Scope',
+          text: 'All package prices are indicative starting prices. The final quotation depends on the confirmed website structure, features, and project requirements.'
+        },
+        {
+          title: 'Payment Terms',
+          text: '50% advance payment is required to confirm the project and begin development. The remaining 50% is payable before final website handover and launch.'
+        },
+        {
+          title: 'Delivery Timeline',
+          text: 'Indicative delivery time is 7–10 working days for a standard website, subject to the agreed project scope, timely receipt of content, and approvals. Complex projects may require additional time.'
+        },
+        {
+          title: 'Taxes',
+          text: 'Applicable taxes, if any, will be communicated in the final quotation.'
+        },
+        {
+          title: 'Maintenance',
+          text: 'Website maintenance, updates, and ongoing support are separate services unless explicitly included in the final quotation.'
+        }
+      ];
+
+      // ---------- DOM REFS ----------
+      const pricingGrid = document.getElementById('pricingGrid');
+      const carouselTrack = document.getElementById('carouselTrack');
+      const infoGrid = document.getElementById('infoGrid');
+
+      // ---------- BUILD PRICING CARDS ----------
+      packages.forEach((pkg, index) => {
+        const card = document.createElement('div');
+        card.className = `pricing-card reveal ${pkg.popular ? 'popular' : ''}`;
+        card.dataset.packageIndex = index;
+        if (pkg.popular) {
+          const badge = document.createElement('span');
+          badge.className = 'popular-badge';
+          badge.textContent = 'MOST POPULAR';
+          card.appendChild(badge);
+        }
+
+        const nameEl = document.createElement('h3');
+        nameEl.className = 'plan-name';
+        nameEl.textContent = pkg.name;
+
+        const priceEl = document.createElement('div');
+        priceEl.className = 'plan-price';
+        priceEl.textContent = pkg.price;
+
+        const priceNote = document.createElement('div');
+        priceNote.className = 'plan-price-note';
+        priceNote.textContent = pkg.priceNote;
+
+        const featuresList = document.createElement('ul');
+        featuresList.className = 'plan-features';
+        pkg.features.forEach(f => {
+          const li = document.createElement('li');
+          li.textContent = f;
+          featuresList.appendChild(li);
+        });
+
+        const btn = document.createElement('button');
+        btn.className = 'btn-plan';
+        btn.textContent = pkg.buttonText;
+        btn.addEventListener('click', () => {
+          openPackageWhatsApp(pkg);
+        });
+
+        card.appendChild(nameEl);
+        card.appendChild(priceEl);
+        card.appendChild(priceNote);
+        card.appendChild(featuresList);
+        card.appendChild(btn);
+
+        // Subtle 3D tilt on desktop hover
+        if (window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+            !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * 2.5;
+            const rotateY = ((x - centerX) / centerX) * -2.5;
+            card.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+          });
+          card.addEventListener('mouseleave', () => {
+            card.style.transform = '';
+          });
+        }
+
+        pricingGrid.appendChild(card);
+      });
+
+      // ---------- WHATSAPP HELPERS ----------
+      function buildWhatsAppUrl(number, message) {
+        return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+      }
+
+      function openPackageWhatsApp(pkg) {
+        const message =
+          `Hello ${CONFIG.companyName},\n\n` +
+          `I am interested in your ${pkg.name} package priced at ${pkg.price}.\n\n` +
+          `I have reviewed your website development rate card and would like to discuss the next steps.\n\n` +
+          `Please contact me to discuss my website requirements.`;
+        window.open(buildWhatsAppUrl(CONFIG.whatsAppNumber, message), '_blank', 'noopener');
+      }
+
+      // Expert WhatsApp
+      document.getElementById('expertWhatsAppBtn').addEventListener('click', () => {
+        const message =
+          `Hello ${CONFIG.companyName},\n\n` +
+          `I would like to speak with your expert ${CONFIG.expertName} regarding website development packages.\n\n` +
+          `I have reviewed your rate card and need help choosing the right plan for my business.\n\n` +
+          `Please contact me.`;
+        window.open(buildWhatsAppUrl(CONFIG.whatsAppNumber, message), '_blank', 'noopener');
+      });
+
+      // Expert Call
+      document.getElementById('expertCallBtn').addEventListener('click', () => {
+        window.location.href = `tel:+${CONFIG.expertPhone}`;
+      });
+
+      // Final WhatsApp
+      document.getElementById('finalWhatsAppBtn').addEventListener('click', () => {
+        const message =
+          `Hello ${CONFIG.companyName},\n\n` +
+          `I am ready to build my professional business website.\n\n` +
+          `I would like to discuss my website project and requirements.\n\n` +
+          `Please contact me to proceed.`;
+        window.open(buildWhatsAppUrl(CONFIG.whatsAppNumber, message), '_blank', 'noopener');
+      });
+
+      // ---------- BUILD IMPORTANT INFO ----------
+      importantInfo.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'info-item';
+        div.innerHTML = `<h4>${item.title}</h4><p>${item.text}</p>`;
+        infoGrid.appendChild(div);
+      });
+
+      // ---------- CAROUSEL (auto-play, seamless loop) ----------
+      const originalSlides = CONFIG.sampleImages.length; // 6
+
+      function buildCarouselSlides() {
+        // Original 6
+        for (let i = 0; i < originalSlides; i++) {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+          slide.dataset.index = i;
+          const img = document.createElement('img');
+          img.src = CONFIG.sampleImages[i];
+          img.alt = `Website sample ${i + 1}`;
+          img.loading = 'lazy';
+          img.draggable = false;
+          slide.appendChild(img);
+          carouselTrack.appendChild(slide);
+        }
+        // Duplicate 6 for seamless loop
+        for (let i = 0; i < originalSlides; i++) {
+          const slide = document.createElement('div');
+          slide.className = 'carousel-slide';
+          slide.dataset.index = originalSlides + i;
+          const img = document.createElement('img');
+          img.src = CONFIG.sampleImages[i];
+          img.alt = `Website sample ${i + 1} (repeat)`;
+          img.loading = 'lazy';
+          img.draggable = false;
+          slide.appendChild(img);
+          carouselTrack.appendChild(slide);
+        }
+      }
+
+      buildCarouselSlides();
+
+      const slides = Array.from(carouselTrack.children);
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+      let autoInterval = null;
+
+      function getSlideWidth() {
+        const slide = slides[0];
+        if (!slide) return 300;
+        return slide.getBoundingClientRect().width;
+      }
+
+      function getGap() {
+        const style = window.getComputedStyle(carouselTrack);
+        return parseFloat(style.gap) || 20;
+      }
+
+      function updateCarousel(animate = true) {
+        if (!slides.length) return;
+        const slideWidth = getSlideWidth();
+        const gap = getGap();
+        const offset = currentIndex * (slideWidth + gap);
+        carouselTrack.style.transition = animate ? 'transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1)' : 'none';
+        carouselTrack.style.transform = `translateX(-${offset}px)`;
+
+        slides.forEach((slide, idx) => {
+          slide.classList.toggle('active-slide', idx === currentIndex);
+        });
+      }
+
+      function goToNext() {
+        if (totalSlides === 0) return;
+        currentIndex++;
+        if (currentIndex >= originalSlides) {
+          updateCarousel(true);
+          setTimeout(() => {
+            carouselTrack.style.transition = 'none';
+            currentIndex = 0;
+            updateCarousel(false);
+            carouselTrack.offsetHeight; // force reflow
+            carouselTrack.style.transition = 'transform 0.55s cubic-bezier(0.2, 0.9, 0.3, 1)';
+          }, 560);
+        } else {
+          updateCarousel(true);
+        }
+      }
+
+      function startAutoPlay() {
+        if (autoInterval) clearInterval(autoInterval);
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        autoInterval = setInterval(() => {
+          if (!document.hidden) {
+            goToNext();
+          }
+        }, 4500);
+      }
+
+      function stopAutoPlay() {
+        if (autoInterval) {
+          clearInterval(autoInterval);
+          autoInterval = null;
+        }
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stopAutoPlay();
+        } else {
+          startAutoPlay();
+        }
+      });
+
+      function initCarousel() {
+        if (totalSlides === 0) return;
+        currentIndex = 0;
+        updateCarousel(false);
+        startAutoPlay();
+      }
+
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          updateCarousel(false);
+        }, 150);
+      });
+
+      if (document.readyState === 'complete') {
+        initCarousel();
+      } else {
+        window.addEventListener('load', initCarousel);
+      }
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        stopAutoPlay();
+      }
+
+      // ---------- SECTION REVEAL ANIMATIONS ----------
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+        revealElements.forEach(el => observer.observe(el));
+      } else {
+        revealElements.forEach(el => el.classList.add('visible'));
+      }
+
+      // ---------- FOOTER EMAIL ----------
+      document.getElementById('footerEmail').textContent = 'hello@infogripsolution.com';
+
+    })();
+  </script>
+</body>
+</html>
