@@ -943,3 +943,72 @@ body.dark-theme .co-mobile-pay {
   .co-mobile-pay__price { font-size: 1.05rem; }
   .co-mobile-pay__btn { font-size: 0.86rem; padding: 12px 14px; }
 }
+
+/* =============================================================
+   REGIONAL SCRIPT SUPPORT — render Punjabi, Gujarati, Tamil,
+   Kannada, Marathi cleanly in review rows and labels
+   ============================================================= */
+body,
+.co-row__value,
+.co-row__label,
+.co-message-box__text,
+.co-card__title {
+  font-family: 'Inter',
+               'Noto Sans Devanagari',
+               'Noto Sans Gurmukhi',
+               'Noto Sans Gujarati',
+               'Noto Sans Tamil',
+               'Noto Sans Kannada',
+               system-ui,
+               -apple-system,
+               sans-serif;
+}
+
+/* =============================================================
+   STACKED ROW — used when value is long (multi-select purpose,
+   long designations, special messages)
+   ============================================================= */
+.co-row--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.co-row--stack .co-row__value {
+  text-align: left;
+  width: 100%;
+  font-weight: 600;
+  color: var(--co-ink);
+  line-height: 1.55;
+}
+
+/* =============================================================
+   POLISHED ROW HOVER — premium micro-motion (respects reduced motion)
+   ============================================================= */
+.co-row {
+  transition: background-color 0.18s ease;
+  border-radius: 6px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+.co-row:hover {
+  background: var(--co-bg-alt);
+}
+
+/* =============================================================
+   ORDER ID — slightly bolder for premium feel
+   ============================================================= */
+.co-card__order-id {
+  letter-spacing: 0.03em;
+  font-weight: 800;
+}
+
+/* =============================================================
+   REDUCED MOTION — disable row hover transition
+   ============================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .co-row,
+  .co-row:hover {
+    transition: none;
+    background: transparent;
+  }
+}
