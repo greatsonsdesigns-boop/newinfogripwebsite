@@ -1,15 +1,24 @@
-
-(function() {
+(function () {
   'use strict';
 
   /* ============================================================
      CONFIGURATION
      ============================================================ */
-  const CUSTOM_SONG_API_URL = 'https://script.google.com/macros/s/AKfycbxjQviN-PS1ZNX7MEKPC-PGC0rgRr6PuIKks2hg4N17HyBYbFvwI26orqy3dOCUCPu31g/exec';
+  const CUSTOM_SONG_API_URL = 'https://script.google.com/macros/s/AKfycbziTp8sI0w9wcqO-ddMyGCDqSyuQHIFIpHcq3-6k2AMpDJCO45xVdKutlPZFSYeGA-D/exec';
   const ORDER_STORAGE_KEY = 'infogrip_custom_song_order';
   const SUCCESS_URL = '/custom-song/success/';
   const OFFER_PRICE = 999;
   const CURRENCY = 'INR';
+
+  /* Sarpanch-class roles — party is not shown; gram panchayat shown instead */
+  const SARPANCH_ROLES = ['Sarpanch', 'Gram Pradhan', 'सरपंच', 'सरपंच प्रत्याशी'];
+
+  /* Friendly language names (interface language codes → readable) */
+  const LANGUAGE_NAMES = {
+    en: 'English', hi: 'हिन्दी', pa: 'ਪੰਜਾਬੀ', bho: 'भोजपुरी',
+    raj: 'राजस्थानी', gu: 'ગુજરાતી', har: 'हरियाणवी', mr: 'मराठी',
+    mal: 'मालवी', ta: 'தமிழ்', kn: 'ಕನ್ನಡ'
+  };
 
   const $ = (sel, ctx) => (ctx || document).querySelector(sel);
   const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
@@ -40,6 +49,13 @@
     const m = String(mobile).replace(/\D/g, '');
     if (m.length !== 10) return mobile;
     return m.slice(0, 2) + 'XXXXXX' + m.slice(-2);
+  }
+
+  /* Split comma-separated multi-select into readable list */
+  function formatMulti(v) {
+    if (!v) return '';
+    if (Array.isArray(v)) return v.filter(Boolean).join(', ');
+    return String(v).split(',').map(x => x.trim()).filter(Boolean).join(', ');
   }
 
   /* ============================================================
@@ -77,53 +93,99 @@
   }
 
   /* ============================================================
-     RENDER ORDER
+     RENDER ORDER — supports both v2 (legacy) and v3 (new) fields
      ============================================================ */
   function renderOrder(order) {
-    $('#coOrderId').textContent = order.orderId;
+    $('#coOrderId').textContent = order.orderId || 'IG-SNG-XXXX';
     const rows = [];
 
+    /* ---- Basic identity ---- */
     if (order.name) rows.push({ label: 'नाम', value: order.name });
-    if (order.position) rows.push({ label: 'भूमिका', value: order.position });
 
-    const isSarpanch = ['सरपंच', 'सरपंच प्रत्याशी'].includes(order.position);
+    /* ---- State (v3) ---- */
+    if (order.state && String(order.state).trim()) {
+      rows.push({ label: 'राज्य', value: order.state });
+    }
+
+    /* ---- Interface Language (v3) ---- */
+    if (order.interfaceLanguage && LANGUAGE_NAMES[order.interfaceLanguage]) {
+      rows.push({ label: 'भाषा', value: LANGUAGE_NAMES[order.interfaceLanguage] });
+    }
+
+    /* ---- Position — resolve "Other" to designation ---- */
+    const rawPosition = order.position || '';
+    const isOtherPosition = rawPosition === 'Other' || rawPosition === 'अन्य';
+    const displayPosition = isOtherPosition
+      ? (order.designation || order.otherDesignation || 'Other')
+      : rawPosition;
+    if (displayPosition) rows.push({ label: 'पद', value: displayPosition });
+
+    /* ---- Party vs Gram Panchayat ---- */
+    const isSarpanch = SARPANCH_ROLES.includes(rawPosition);
     if (isSarpanch) {
-      if (order.gramPanchayat) rows.push({ label: 'ग्राम पंचायत', value: order.gramPanchayat });
+      if (order.gramPanchayat) {
+        rows.push({ label: 'ग्राम पंचायत', value: order.gramPanchayat });
+      }
     } else {
       let partyDisplay = order.party || '';
       if (order.otherParty && (
+          partyDisplay === 'Other' ||
           partyDisplay === 'अन्य पार्टी' ||
           partyDisplay === 'सामाजिक संगठन' ||
           partyDisplay === 'अन्य'
       )) {
         partyDisplay = order.otherParty;
       }
-      if (partyDisplay) rows.push({ label: 'पार्टी / संगठन', value: partyDisplay });
+      if (partyDisplay) rows.push({ label: 'पार्टी', value: partyDisplay });
     }
 
+    /* ---- Area + Contact ---- */
     if (order.area) rows.push({ label: 'क्षेत्र', value: order.area });
-    if (order.mobile) rows.push({ label: 'मोबाइल', value: maskMobile(order.mobile) });
-    if (order.songFocus) rows.push({ label: 'Song Focus', value: order.songFocus });
-    if (order.songStyle) rows.push({ label: 'Song Style', value: order.songStyle });
+    if (order.mobile) rows.push({ label: 'व्हाट्सऐप', value: maskMobile(order.mobile) });
 
+    /* ---- Music Style (multi-select) ---- */
+    const styleStr = formatMulti(order.songStyle);
+    if (styleStr) rows.push({ label: 'म्यूजिक स्टाइल', value: styleStr });
+
+    /* ---- Song Focus (multi-select) ---- */
+    const focusStr = formatMulti(order.songFocus);
+    if (focusStr) rows.push({ label: 'गाने का फोकस', value: focusStr });
+
+    /* ---- Song Purpose (multi-select) ---- */
+    const purposeRaw = formatMulti(order.songPurpose);
+    if (purposeRaw) {
+      let purposeDisplay = purposeRaw;
+      if (order.otherPurpose && /\bOther\b/.test(purposeDisplay)) {
+        purposeDisplay = purposeDisplay.replace(/\bOther\b/g, 'Other: ' + order.otherPurpose);
+      }
+      rows.push({ label: 'गाने का उद्देश्य', value: purposeDisplay });
+    }
+
+    /* ---- Render rows ---- */
     const wrap = $('#coOrderRows');
-    wrap.innerHTML = rows.map(r => `
-      <div class="co-row">
+    wrap.innerHTML = rows.map(r => {
+      const long = r.value && String(r.value).length > 60;
+      return `
+      <div class="co-row ${long ? 'co-row--stack' : ''}">
         <span class="co-row__label">${safe(r.label)}</span>
         <span class="co-row__value">${safe(r.value)}</span>
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
 
-    if (order.specialMessage && order.specialMessage.trim()) {
-      $('#coMessageText').textContent = order.specialMessage.trim();
-      $('#coMessageWrap').hidden = false;
+    /* ---- Special message ---- */
+    const msgWrap = $('#coMessageWrap');
+    const msgText = $('#coMessageText');
+    if (order.specialMessage && String(order.specialMessage).trim()) {
+      msgText.textContent = String(order.specialMessage).trim();
+      msgWrap.hidden = false;
     } else {
-      $('#coMessageWrap').hidden = true;
+      msgWrap.hidden = true;
+      msgText.textContent = '';
     }
   }
 
   /* ============================================================
-     STATE
+     STATE — skeleton / missing / ready
      ============================================================ */
   function showMissingState() {
     $('#coSkeleton').classList.remove('is-visible');
@@ -295,16 +357,16 @@
           contact: rzpData.customerMobile || ''
         },
         theme: { color: '#0b1f44' },
-        handler: function(response) { resolve(response); },
+        handler: function (response) { resolve(response); },
         modal: {
-          ondismiss: function() {
+          ondismiss: function () {
             reject(Object.assign(new Error('cancelled'), { code: 'CANCELLED' }));
           }
         }
       };
 
       const rzp = new window.Razorpay(options);
-      rzp.on('payment.failed', function(resp) {
+      rzp.on('payment.failed', function (resp) {
         reject(Object.assign(new Error('payment-failed'), { code: 'FAILED', raw: resp }));
       });
       rzp.open();
@@ -324,7 +386,6 @@
     hideAlerts();
     setPayLoading('Payment तैयार किया जा रहा है...');
 
-    // TRACKING: add_payment_info
     track('add_payment_info', {
       value: OFFER_PRICE,
       currency: CURRENCY,
@@ -350,7 +411,6 @@
     try {
       const rzpData = await createRazorpayOrder(order);
 
-      // TRACKING: payment attempt
       track('payment_attempt', {
         value: OFFER_PRICE,
         currency: CURRENCY,
@@ -374,7 +434,6 @@
     } catch (err) {
       setPayReady();
 
-      // TRACKING: payment failed
       var failReason = 'unknown';
       if (err.code === 'CANCELLED') failReason = 'cancelled';
       else if (err.code === 'FAILED') failReason = 'failed';
@@ -423,13 +482,11 @@
       if (sessionStorage.getItem(KEY) === '1') return;
       sessionStorage.setItem(KEY, '1');
     } catch (_) {}
-    // Meta: InitiateCheckout
     track('InitiateCheckout', {
       value: OFFER_PRICE,
       currency: CURRENCY,
       content_name: 'Custom Professional Song'
     });
-    // GA4: begin_checkout (proper location — checkout page load)
     track('begin_checkout', {
       value: OFFER_PRICE,
       currency: CURRENCY,
