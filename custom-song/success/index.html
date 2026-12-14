@@ -39,12 +39,16 @@ fbq('track', 'PageView');
 <meta property="og:image" content="https://infogrip.in/assets/logo.png">
 <meta property="og:locale" content="hi_IN">
 
-<link rel="stylesheet" href="/custom-song/success/success.css"> 
+<link rel="stylesheet" href="/custom-song/success/success.css">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gurmukhi:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y9RP0K1L4V"></script>
@@ -54,8 +58,6 @@ fbq('track', 'PageView');
   gtag('js', new Date());
   gtag('config', 'G-Y9RP0K1L4V');
 </script>
-
-
 </head>
 
 <body>
@@ -75,14 +77,26 @@ fbq('track', 'PageView');
 <main class="su-page">
   <div class="su-container">
 
-    <!-- LOADING -->
+    <!-- ============ LOADING ============ -->
     <div class="su-card su-loading" id="suLoading">
-      <div class="su-spinner"></div>
-      <p class="su-loading__text">Order verify किया जा रहा है...</p>
+      <div class="su-loading__ring-wrap">
+        <div class="su-spinner"></div>
+        <i class="fas fa-shield-halved su-loading__shield" aria-hidden="true"></i>
+      </div>
+      <div class="su-loading__dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="su-loading__text" id="suLoadingText" role="status" aria-live="polite">
+        Order verify किया जा रहा है...
+      </p>
+      <div class="su-loading__sweep" aria-hidden="true"></div>
     </div>
 
-    <!-- SUCCESS -->
+    <!-- ============ SUCCESS ============ -->
     <div class="su-card su-success" id="suSuccess" hidden>
+
+      <!-- Confetti container (pure CSS particles) -->
+      <div class="su-confetti" id="suConfetti" aria-hidden="true"></div>
 
       <div class="su-hero-icon">
         <i class="fas fa-check"></i>
@@ -136,7 +150,7 @@ fbq('track', 'PageView');
       <div class="su-actions">
         <a href="#" id="suInvoiceBtn" class="su-btn su-btn--invoice" target="_blank" rel="noopener" hidden>
           <i class="fas fa-file-invoice"></i>
-          Download Invoice
+          <span id="suInvoiceBtnLabel">Download Invoice</span>
         </a>
         <a href="/custom-song/" class="su-btn su-btn--primary">
           <i class="fas fa-home"></i>
@@ -153,7 +167,7 @@ fbq('track', 'PageView');
       </div>
     </div>
 
-    <!-- SUPPORT -->
+    <!-- ============ SUPPORT ============ -->
     <div class="su-card su-support" id="suSupport" hidden>
       <h2 class="su-support__title">Customer Support</h2>
       <p class="su-support__sub">किसी भी सवाल या जानकारी के लिए हमसे संपर्क करें</p>
@@ -202,7 +216,7 @@ fbq('track', 'PageView');
       </p>
     </div>
 
-    <!-- PENDING -->
+    <!-- ============ PENDING ============ -->
     <div class="su-card su-info" id="suPending" hidden>
       <div class="su-info__icon su-info__icon--warn">
         <i class="fas fa-clock"></i>
@@ -217,7 +231,7 @@ fbq('track', 'PageView');
       </div>
     </div>
 
-    <!-- ERROR -->
+    <!-- ============ ERROR ============ -->
     <div class="su-card su-info" id="suError" hidden>
       <div class="su-info__icon su-info__icon--error">
         <i class="fas fa-exclamation-triangle"></i>
@@ -243,7 +257,6 @@ fbq('track', 'PageView');
    aria-label="Chat on WhatsApp">
   <i class="fab fa-whatsapp"></i>
 </a>
-
 
 <script src="/custom-song/success/success.js"></script>
 
